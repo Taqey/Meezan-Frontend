@@ -1,6 +1,7 @@
 import type { BucketKey } from '@/lib/finance-engine';
 
-export type DashTab = 'plan' | 'holdings' | 'financing' | 'realestate' | 'inflation' | 'goal';
+export type DashTab = 'plan' | 'expenses' | 'holdings' | 'calculators';
+export type CalculatorSubTab = 'financing' | 'realestate' | 'inflation' | 'goal';
 
 export interface FundSummary {
   id: number;
@@ -54,4 +55,30 @@ export interface PortfolioHolding {
   bucket: BucketKey | string;
   assetName: string;
   currentValueEgp: number;
+}
+
+export type MetricKey =
+  | 'risk_score'
+  | 'monthly_investable'
+  | 'dti'
+  | 'emergency_fund'
+  | 'allocation_rule'
+  | 'real_return'
+  | 'gold_hedge'
+  | 'fund_scoring';
+
+export interface ReferenceLink {
+  label: string;
+  url: string;
+  external?: boolean;
+}
+
+export interface MetricExplanation {
+  key: MetricKey;
+  titleAr: string;
+  valueDisplay: string;
+  whyItMattersAr: string;
+  formulaAr: string;
+  userCalculationAr: string;
+  references: ReferenceLink[];
 }
